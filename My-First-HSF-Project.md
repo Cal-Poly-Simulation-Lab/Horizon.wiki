@@ -9,7 +9,7 @@ To create a HSF simulation there are several key elements that must be defined:
 3. The System Model
 ## Setting up the Simulation Scenario
 
-All input files to HSF are written using JSON.  JSON data comes in key-value pairs. Some key-value pair are required, some are optional, and some are defined by the user for use in the simulation.  The HSF project uses the JSON-Schema approach [https://json-schema.org/](https://json-schema.org/).  You can check your input against the official HSF JSON schema at [https://github.com/emehiel/HSF_json_schema/HSF_definitions.json](https://github.com/emehiel/HSF_json_schema/HSF_definitions.json) The first required JSON document is one that describes the basics of the simulation scenario.  The scenario JSON document requires two key-value pairs with a few attributes.  They are:
+All input files to HSF are written using JSON.  JSON data comes in key-value pairs. Some key-value pair are required, some are optional, and some are defined by the user for use in the simulation.  The HSF project uses the JSON-Schema approach [https://json-schema.org/](https://json-schema.org/).  You can check your input against the official HSF JSON schema at [https://github.com/emehiel/HSF_json_schema/HSF_definitions.json](https://github.com/emehiel/HSF_json_schema/HSF_definitions.json) The first required JSON document is one that describes the basics of the simulation scenario.  The scenario JSON document requires two key-value pairs with a few attributes.  They are `simulationParameters` and `schedulerParameters`.  An example scenario input JSON document looks like:
 
 ```json
 {
@@ -68,7 +68,7 @@ A typical HSF Task List is made up of `Tasks` that have the following tags and a
             0.0
           ],
           "eoms": {
-            "type": "none"
+            "type": "static"
           }
         }
       }
@@ -81,7 +81,7 @@ In this case, there is only one task in the tasklist, but we could simply add mo
 
 The Target attributes of `name` and `type` are consumed by the `Task` class.  The Target `name` and `type` are analogous to Task `name` and `type` and can be used by the subsystem models to determine what the subsystem should do for a `task`/`target` combination.
 
-The Target attribute `dynamicState` gives HSF information about how the target can (or cannot) move around.  In this case, the DynamicState `type` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude (LLA).  The initial conditions for the target are defined by the `stateData` attribute.  Since the target is static, it will start and stay at the initial conditions for all time.  There are several other ways to define the `dynamicState` attribute.  The `dyanmicState` also requires the Equations of Motion attribute `eoms`.  In this case, since the DyanmicState `type` is _static_ we don't need to define `eoms`.
+The Target attribute `dynamicState` gives HSF information about how the target can (or cannot) move around.  In this case, the DynamicState `type` is set to `STATIC_LLA` meaning the target does not move (static) and is defined using components of Latitude, Longitude, and Altitude (LLA).  The initial conditions for the target are defined by the `stateData` attribute.  Since the target is static, it will start and stay at the initial conditions for all time relative to the coordinate frame used (that would be Earth-Centered, Earth-Fixed in this case).  There are several other ways to define the `dynamicState` attribute.  The `dyanmicState` also requires the Equations of Motion attribute `eoms`.  In this case, since the DyanmicState `type` is _static_ we let HSF know we are using `static` type `eoms`.
 
 Create a Task List in the same folder as the Scenario file named _myFirstHSFTaskList.json_.  Put 10 targets in the task list with the following attributes:
 
@@ -98,49 +98,65 @@ Create a Task List in the same folder as the Scenario file named _myFirstHSFTask
 | Task 9 | IMAGING | 10 | Target 9 | ImageTarget | 9 | STATIC_LLA | [9; 18; 0] |
 | Task 10 | IMAGING | 10 | Target 10 | ImageTarget | 14 | STATIC_LLA | [10; 20; 0] |
 
-For all Targets, the `eoms` attribute `type` should be set to `none`.
+For all Targets, the `eoms` attribute `type` should be set to `static`.
 
 ## Setting up the System Model
 
 Finally, we need to create a model file that is used to determine if a subsystem can perform a task.  In this tutorial, the system is a simple spacecraft is orbit taking pictures of the targets, but in general, the model you create can be far more complicated and is highly customizable by using python scripts.  We will start simple and add more capability in additional tutorials.
 
 HSF system files contain the following minimum JSON:
-```xml
-<MODEL>
-    <ASSET assetName="Asset1">
-        <DynamicState
-	    DynamicStateType="PREDETERMINED_ECI"
-	    ICs="[7378.137; 0.0; 0.0; 0.0; 6.02088; 4.215866]">
-            <EOMS EOMSType="orbital_EOMS"></EOMS>
-        </DynamicState>
-        <SUBSYSTEM
-	    subsystemName = "Camera"
-	    type="scripted"
-            src="Camera.py"
-	    className="Camera">
-            <PARAMETER
-                name="imageCaptureTime" 
-                type="double" 
-                value="3" />
-            <STATE
-                type="Matrix"
-                key="ECI_Pointing_Vector(XYZ)"
-                value="[0.0; 0.0; 0.0]"
-                name="POINTVEC_KEY" />
-        </SUBSYSTEM>
-    </ASSET>
-</MODEL>
+
+```json
+{
+  "model": {
+    "assets": [
+      {
+        "name": "Asset1",
+        "dynamicState": {
+          "type": "DYNAMIC_ECI",
+          "stateData": [ 7378.137, 0, 0, 0, 6.02088, 4.215866 ],
+          "Eoms": {
+            "type": "orbitalEOMS"
+          }
+        },
+        "subsystems": [
+          {
+            "type": "scripted",
+            "name": "Camera",
+            "src": "samples\\myFirstHSFProject\\Camera.py",
+            "className": "Camera",
+            "states": [
+              {
+                "type": "Matrix",
+                "name": "pointvec_key",
+                "key": "ECI_Pointing_Vector(XYZ)",
+                "value": [ 0, 0, 0 ]
+              }
+            ],
+            "parameters": [
+              {
+                "name": "imageCaptureTime",
+                "type": "double",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
-The first tag, <MODEL> lets HSF know we are defining a model.  The second tag, <ASSET> lets HSF know we are building a new `Asset`.  In it's basic form, and `Asset` is a collection of <SUBSYTEM> tags with a <DyanmicState> tag.  Another way to say it, is that an `Asset` is the spacecraft with a location defined over time.
+The first element, `model` lets HSF know we are defining a model.  The second element, `asset` lets HSF know we are building a new Asset.  In its basic form, an Asset is a collection of `subsystem` elements with a `dyanmicState` element.  Another way to say it, is that an `Asset` is the spacecraft with a location defined over time.
 
-The <DynamicState> tag is used again in the `Asset` tag to let HSF know how the `Asset` moves around.  In this case, the asset is of `DynamicStateType="PREDETERMINED_ECI"`.  This means the position and velocity of the asset are in units of (km) and (km/s) relative to the Earth Centered Inertial (ECI) reference frame.  This is a common set of units and reference frame used for spacecraft in orbit.  We also need to supply the initial conditions of the spacecraft in the appropriate units.  It is important to notice here that order is not important, but you will need to be consistent throughout the simulation and in all your python code.  In this case, the ICs are given as the x-, y-, and z-components of position and velocity, respectfully.  
+The `dynamicState` tag is used again in the Asse to let HSF know how the Asset moves around.  In this case, the asset is of `type = "DYNAMIC_ECI"`.  This means the position and velocity of the asset are in units of (km) and (km/s) relative to the Earth Centered Inertial (ECI) reference frame.  This is a common set of units and reference frame used for spacecraft in orbit.  We also need to supply the initial conditions of the spacecraft in the appropriate units.  It is important to notice here that order is not important, but you will need to be consistent throughout the simulation and in all your python code.  In this case, the initial conditions are defined using the `stateData` element and given as the x-, y-, and z-components of position and velocity, respectfully.  
 
-When an asset (or any other object that has a DynamicStateType that is not static) you need to supply an Equations of Motion or EOM tag.  The <EOM> tag then needs to tell HSF where the Equations of Motion are defined.  In this case, we are going to use the Orbital_EOMS defined within the HSF framework (a simple restricted 2-body gravity model). In future tutorials, we will modify this to include the J2 perturbations in python code.  Regardless, the EOMs are integrated in time for HSF to know the position and velocity (the dynamic state) of the `Asset` using a adaptive 4th order Runge-Kutta solver.
+When an asset (or any other object that has a DynamicState Type that is not static) you need to supply an Equations of Motion or EOM element.  The `eoms` element then needs to tell HSF where the Equations of Motion are defined.  In this case, we are going to use the Orbital_EOMS defined within the HSF framework (a simple restricted 2-body gravity model). In future tutorials, we will modify this to include the J2 perturbations in python code.  Regardless, the EOMs are integrated in time for HSF to know the position and velocity (the dynamic state) of the `Asset` using a adaptive 4th order Runge-Kutta solver.
 
-Finally, each `Asset` can have one or more <SUBSYSTEM> tags.  These tags are highly customizable and can point to various places within the HSF framework or to external python code.  The subsystem is named with the subsystemName attribute for convivence.  In this case, the attribute Type is set to _scripted_ meaning the state of the subsystem is determined by a python script.  Hence we need the python script location (the src attribute) and the name of the python class.  In most cases, this will be the same as the subsystemName, but they can be different if needed.
+Finally, each `Asset` can have one or more `subsystem` elements.  These elements are highly customizable and can point to various places within the HSF framework or to external python code.  The subsystem is named with the `name` attribute for convivence.  In this case, the attribute Type is set to _scripted_ meaning the state of the subsystem is determined by a python script.  Hence we need the python script location (the src attribute) and the name of the python class.  In most cases, this will be the same as the subsystemName, but they can be different if needed.
 
-Within a <SUBSYSTEM> we define two tags, the <PARAMETER> and the <STATE>.  The <PARAMETER> tag is used to define any variables the system model uses as part of determining it's own state.  As such, we use the <STATE> tag to define the initial conditions of any state we want to update and track with the system model.  Here we are going define the time it takes to capture an image with the camera (`imageCaptureTime`), and track the pointing vector from the spacecraft to the target at the start of the task.  Subsystem parameters need a `name`, a `type`, and a `value`.
+Within a `subsystem` we define two lists of elements, the `parameters` and the `states`.  A `parameter` is used to define any variables the system model uses as part of determining its own state.  As such, we use the `state` element to define the initial conditions of any state we want to update and track with the system model.  Here we are going define the time it takes to capture an image with the camera (`imageCaptureTime`), and track the pointing vector from the spacecraft to the target at the start of the task.  Subsystem parameters need a `name`, a `type`, and a `value`.
 
 We need to supply the type of state variable we are defining (here the pointing vector is of type `Matrix`) and name and initial value of the state as a Key-Value pair.  Here we use "ECI_Pointing_Vector(XYZ)" as the name, and [0, 0, 0] as the initial value.  The name of the state variable only needs to be a valid string.  The `name` attribute of the <STATE> tag is the variable name used in Camera.py script to access the value of the state variable.  The value of `name` needs to be a string that is a valid Python variable name.  How this state variable is used is discussed below.
 
@@ -150,7 +166,7 @@ Create a HSF system model in the same folder as the HSF executable named _myFirs
 
 The last task to complete before you can run HSF is to write the python script that tells HSF how the Camera subsystem works.  This is one of the powerful attributes of HSF.  The HSF scheduling framework knows nothing about the inner details of the system you are modeling.  The scheduling framework only needs to know if a proposed task (target at time combination) can be performed by the system model you define.  As such, your job in defining the camera subsystem is to tell the HSF scheduler true or false based on the task and the current state of the spacecraft.  Simple, huh?
 
-The HSF repo contains a subsystem python template with all the functions that need to be overridden.  In most cases, we can return the baseclass method (from the C# code) but in this case, are going to add a small amount of functionality to the python `CanPerform` method.  This is the method that is called by the HSF schduler to ask if the system can perform the task.  Get it, `CanPerform`.  Cute huh?
+The HSF repo contains a subsystem python template with all the functions that need to be overridden.  In most cases, we can return the baseclass method (from the C# code) but in this case, are going to add a small amount of functionality to the python `CanPerform` method.  This is the method that is called by the HSF scheduler to ask if the system can perform the task.  Get it, `CanPerform`.  Cute huh?
 
 The python subsystem template looks like the following:
 
@@ -159,23 +175,22 @@ import sys
 import clr
 import System.Collections.Generic
 import System
+
 clr.AddReference('System.Core')
 clr.AddReference('IronPython')
-clr.AddReference('System.Xml')
 clr.AddReferenceByName('Utilities')
 clr.AddReferenceByName('HSFUniverse')
 clr.AddReferenceByName('UserModel')
 clr.AddReferenceByName('MissionElements')
 clr.AddReferenceByName('HSFSystem')
 
-import System.Xml
 import HSFSystem
 import MissionElements
 import Utilities
 import HSFUniverse
 import UserModel
+
 from HSFSystem import *
-from System.Xml import XmlNode
 from Utilities import *
 from HSFUniverse import *
 from UserModel import *
@@ -207,9 +222,10 @@ The first dozen or so lines obviously import various python and HSF libraries.  
 
 For this project, we want the camera to record the pointing vector to the target at the start of the task.  To do this, do the following:
 
-1. Change the name of the class to `Camera` this name needs to match the name given in the <SUBSYSTEM> tag.  To make this change complete, you also need to change the call to `GenericSubsystem` in the `CanExtend` and `DependencyCollector` methods.
+1. Change the name of the class to `Camera` this name needs to match the name given in the `subsystem` element of the model file.  To make this change complete, you also need to change the call to `GenericSubsystem` in the `CanExtend` and `DependencyCollector` methods.
 2. No Python constructor is needed since all properties of the subsystem are handled by the HSF framework, including the state variables and subsystem parameters discussed above.  In HSF, state variables are stored as <key, value> pairs.
 3. Now, define the functionality of the Camera subsystem.  In the `CanPerform` method, replace the call to `super` with the following lines of code:
+
 ```python
 ts = event.GetTaskStart(self.Asset)
         
@@ -233,7 +249,7 @@ You are now ready to run HSF and gather output data.  To run HSF, do the followi
 
 1. Open a Command Prompt using the cmd command in Windows.
 2. Navigate to the folder where the Horizon.exe file is located along with the input files and python scripts.
-3. In the Command Prompt, type `Horizon -s myFirstHSFScenario.xml -t myFirstHSFTargetDeck.xml -m myFirstHSFSystem.xml -subpath samples\myFirstHSFProject\`  This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.
+3. In the Command Prompt, type `Horizon -s myFirstHSFScenario.json -t myFirstHSFTargetDeck.json -m myFirstHSFSystem.json -subpath samples\myFirstHSFProject\`  This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.
 
 Your schedule information is now available as a text file at C:\HorizonLog and will be named with the format _output-date_.  Your state data is now written out to the file _asset1_eci_pointing_vector_xyz_.csv_ at C:\HorizonLog\Scratch.
 
