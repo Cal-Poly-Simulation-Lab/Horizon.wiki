@@ -1,18 +1,18 @@
 # A simple system with one Subsystem and now a _constraint_
 
-Now that we have gone through the effort to create the necessary set up files for a simple system using HSF (the _scenario_, _target_, and _model_) files we are in a position to put a requirement on the system model in the form of a _constraint_.
+Now that we have gone through the effort to create the necessary set up files for a simple system using HSF (the _scenario_, _tasks_, and _model_) files we are in a position to put a requirement on the system model in the form of a _constraint_.
 
 ## The HSF modeling paradigm
 
-There are obviously as many ways to model and simulate a system as there are people that model and simulate systems.  Early on the Horizon team developed the HSF Modeling Paradigm.  We don't claim our modeling paradigm is the only or the best way to model dynamics systems, but we think it works pretty well.  The HSF Modeling Paradigm (HSF-MP) is based on dynamics systems theory.  The fundamental idea is that the model of the system developed by the user is capable of describing how the states of the system change over some period of time given some initial set of state or conditions.  The scheduler then supplies initial conditions to the model and asks, "Hey model, can you perform this task given this set of initial conditions?  If you can, let me know and tell me everything about your states as you complete the task."  Once the model figures this out, the information is passed back to the scheduler and stored in a new potential schedule.  Fundamental to the HSF-MP is the idea that the model is valid regardless of the initial condition.  The model has to exist outside of any one schedule and is a description of how things change.
+There are obviously as many ways to model and simulate a system as there are people that model and simulate systems.  Early on the Horizon team developed the HSF Modeling Paradigm.  We don't claim our modeling paradigm is the only or the best way to model dynamics systems, but we think it works pretty well.  The HSF Modeling Paradigm (HSF-MP) is based on dynamics systems theory.  The fundamental idea is that the model of the system developed by the user is capable of describing how the states of the system change over some period of time given some initial set of states or conditions.  The scheduler then supplies initial conditions to the model and asks, "Hey model, can you perform this task given this set of initial conditions?  If you can, let me know and tell me everything about your states as you complete the task."  Once the model figures this out, the information is passed back to the scheduler and stored in a new potential schedule.  Fundamental to the HSF-MP is the idea that the model is valid regardless of the initial condition.  The model has to exist outside of any one schedule and is a description of how states change.
 
 The Horizon team also made decisions along the way to help with the basic tasks of building a model.  Again, these decisions were based on our world view of how modelling should work.  The guiding principles for the HSF-MP are, _Modularity_, _Flexibility_, and _Utility_.  We will get into all of these principles as you go through the tutorials, but let's start with _Modularity_ now.
 
 ## Modularity in the HSF-MP
 
-As we have discussed, the scheduling algorithm and the model of the simulated system are separate and only communicate through a well defined interface (the `CanPerform()` function).  To this end, the scheduler and model have no dep knowledge of each other and are interchangeable.  In fact, one project we took on was to develop a Evolutionary Algorithm as the scheduling component.
+As we have discussed, the scheduling algorithm and the model of the simulated system are separate and only communicate through a well defined interface (the `CanPerform()` function).  To this end, the scheduler and model have no deep knowledge of each other and are interchangeable.  In fact, one project we took on was to develop a Evolutionary Algorithm as the scheduling component.
 
-Another outcome of adopting a modularity approach, was to develop strongly typed subsystem object within the framework, and to carry that approach over to model development.  One important result of this decision is to limit "Model Creep".  _Model Creep_ is the idea that one subsystem model starts to consume other models that are distinct either physically (on the built system) or from a systems engineering perspective.
+Another outcome of adopting a modularity approach, was to develop a strongly typed subsystem object within the framework, and to carry that approach over to model development.  One important result of this decision is to limit "Model Creep".  _Model Creep_ is the idea that one subsystem model starts to consume other models that are distinct either physically (on the built system) or from a systems engineering perspective.
 
 This concept of modularity requires the user to define clear subsystem model boundaries and define rigorous and complete subsystem interfaces.  Both of these ideas are consistent with good systems engineering practices.  The HSF-MP supports this approach through _Constraints_ and _Dependencies_.  In this tutorial, we will show how _Constraints_ are used within HSF.
 
@@ -27,7 +27,7 @@ This is a complicated way of saying, constraints are limitations to the value of
 
 _The system model is a model of what the system can do (from a physics point of view) and a constraint is a limitation on what the system should do (from a requirements point of view)._
 
-So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your [first simulation scenario](https://github.com/emehiel/Horizon/wiki/My-First-HSF-Project).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we need to add a state to the model and calculate the look angle.
+So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your [first simulation scenario](https://github.com/Cal-Poly-Simulation-Lab/Horizon/wiki/My-First-HSF-Project).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we add a `constraint` to the model file, then  we need to add a state to the model and calculate the look angle.
 
 ## Add a Constraint to the simulation scenario
 
@@ -35,7 +35,7 @@ So, let's get to it, here are the steps:
 
 ### Add the look angle as a state in the xml model
 
-First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add the `<STATE>` tag for the `Look_Angle(rad)` as shown in the modified code below.
+First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.xml, and add a `state` element for the `Look_Angle(rad)` as shown in the modified code below.
 
 ```xml
 <SUBSYSTEM
