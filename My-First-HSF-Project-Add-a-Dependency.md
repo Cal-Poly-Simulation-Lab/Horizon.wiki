@@ -12,7 +12,7 @@ In the HSF-MP, a _Dependency_ is defined as:
 
 _A relationship between two subsystems. The purpose of the dependency is to allow subsystems to relay necessary information without requiring them to know the inner workings of each other. This allows the subsystems to be truly modular be limiting communication through a pre-specified interface. A dependency function is the relay of information from one subsystem to another. A dependency collector is a function that calls all dependency functions for specific subsystem and combines the data in a customizable way. It should be noted that there can be no circular dependencies in the model._
 
-In the HSF-MP, _Dependencies_ serve two purposes, they connect subsystems via an interface to decrease subsystem model creep.  In this manner, Dependencies tell the HSF main algorithm the order to call the model subsystems so that data from any one subsystem is generated before it is may be needed by another.  In this way, _Dependencies_ also act like interfaces that can translate the state of one subsystem into information that is used by the dependent subsystem to determine its own state.
+In the HSF-MP, _Dependencies_ serve two purposes, they connect subsystems via an interface to decrease subsystem model creep.  In this manner, Dependencies tell the HSF main algorithm the order to call the model subsystems so that data from any one subsystem is generated before it may be needed by another.  In addition, _Dependencies_ also act like interfaces that can translate the state of one subsystem into information that is used by the dependent subsystem to determine its own state.
 
 # ADD A PICTURE OF DEPENDENT SUBSYSTEMS WITH SOME DESCRIPTION
 
