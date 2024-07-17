@@ -22,7 +22,7 @@ In the HSF-MP, _Dependencies_ serve two purposes, they connect subsystems via an
 
 ## Compact models
 
-Within the HSF-MP, a dependency is very similar to a subsystem interface.  In our example, the camera generates an image file, the files is then stored on the data recorder.  The camera doesn't care about how the image is stored or the other internal workings of the data recorder, and the data recorder really doesn't care where the image file came from.  Be separating these subsystems, we can let each subsystem do what it knows how to do.  In the HSF-MP, this concept is know as _model compactness_.  Each model should be as compact and self-contained as possible.  Compact models are easier to manage, reuse, and define.  Designing compact models can be difficult and exactly where I draw my model boundary could be different then where you draw yours, but in either case, the line should be defensible and based on sound system engineering principles.
+Within the HSF-MP, a dependency is very similar to a subsystem interface.  In our example we can imagine the following sequence of events: the camera generates an image file, the files is then stored on the data recorder.  The camera doesn't care about how the image is stored or the other internal workings of the data recorder, and the data recorder really doesn't care where the image file came from.  By separating these subsystems, we can let each subsystem do what it knows how to do.  In the HSF-MP, this concept is known as _model compactness_.  Each model should be as compact and self-contained as possible.  Compact models are easier to define, manage, and reuse.  Designing compact models can be difficult and exactly where I draw my model boundary could be different then where you draw yours, but in either case, the line should be defensible and based on sound systems engineering principles.
 
 ## Dependencies as translators
 
@@ -30,7 +30,7 @@ Another way we think of dependencies within the HSF-MP is as a translator.  The 
 
 ## Add a Dependency to the simulation
 
-As with all scripting in HSF, the dependency function needs to be identified in the HSF XML Model file and the location of the Python script needs to be given.  First, let's create a new simulation file and add an additional subsystem.  Copy `myFirstHSFSystemConstrain.xml` and rename it `myFirstHSFSystemDependency.xml`.  Now, add a new `subsystem` called `dataBuffer` as such:
+As with all scripting in HSF, the dependency function needs to be identified in the HSF JSON Model file and the location of the Python script needs to be given.  First, let's create a new simulation file and add an additional subsystem.  Copy `myFirstHSFSystemConstrain.xml` and rename it `myFirstHSFSystemDependency.xml`.  Now, add a new `subsystem` called `dataBuffer` as such:
 
 ### Add a Data Buffer subsystem
 ```xml
