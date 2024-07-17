@@ -77,12 +77,12 @@ Constraints are child tags of the Asset tag.  Constraints are input as a list an
 "constraints": [
   {
     "value": 0.5,
-    "subsystemName": 'CameraLook',
-    "type": 'FAIL_IF_HIGHER',
-    "name": 'look_angle_constraint',
+    "subsystemName": "CameraLook",
+    "type": "FAIL_IF_HIGHER",
+    "name": "look_angle_constraint",
     "state": {
-      "type": 'Double',
-      "key":  'Look_Angle(rad)'
+        "type": "Double",
+        "key":  "Look_Angle(rad)"
     }
   }
 ]
