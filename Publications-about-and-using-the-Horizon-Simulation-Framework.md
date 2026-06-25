@@ -53,3 +53,17 @@ by Viren Patel, Cal Poly, 2018
 Space Telescope Network Design...
 [CubeSat Astronomy Mission Modeling Using the Horizon Simulation Framework](http://digitalcommons.calpoly.edu/theses/2067)
 by Alex Johnson, Cal Poly 2019
+
+Then we started down the CD/CI road...
+[Testing and Verification for the Open Source Release of the Horizon Simulation Framework Testing and Verification for the Open Source Release of the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2639/)
+by William J. Balfour, 2022
+
+Applied the factory model across the framework...[Refactoring Dependency Loading And Standardizing Factory Patterns In The Horizon Simulation Framework](http://digitalcommons.calpoly.edu/theses/2786)
+by Jack Kelly
+
+And modeled a constellation of servicing spacecraft...[Distributed Control of Servicing Satellite Fleet Using Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2701/)
+by Scott Plantenga
+
+Evan started work to log subsystem and constrain failures for meta-analysis...[Implementation of log4net and Parametric Modeling within the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2958/)
+
+Then Jason did some major work to update HSF to .Net 8 along with significant refactoring to develop a better unit testing framework...[A Scalable Iteration of the Horizon Simulation Framework Using Multithreading Techniques](https://digitalcommons.calpoly.edu/theses/3250/)
