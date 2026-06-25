@@ -59,11 +59,11 @@ Then we started down the CD/CI road...
 by William J. Balfour, 2022
 
 Applied the factory model across the framework...[Refactoring Dependency Loading And Standardizing Factory Patterns In The Horizon Simulation Framework](http://digitalcommons.calpoly.edu/theses/2786)
-by Jack Kelly
+by Jack Kelly, 2023
 
 And modeled a constellation of servicing spacecraft...[Distributed Control of Servicing Satellite Fleet Using Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2701/)
-by Scott Plantenga
+by Scott Plantenga, 2023
 
-Evan started work to log subsystem and constrain failures for meta-analysis...[Implementation of log4net and Parametric Modeling within the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2958/)
+Evan started work to log subsystem and constrain failures for meta-analysis...[Implementation of log4net and Parametric Modeling within the Horizon Simulation Framework](https://digitalcommons.calpoly.edu/theses/2958/), Evan Droz, 2023
 
-Then Jason did some major work to update HSF to .Net 8 along with significant refactoring to develop a better unit testing framework...[A Scalable Iteration of the Horizon Simulation Framework Using Multithreading Techniques](https://digitalcommons.calpoly.edu/theses/3250/)
+Then Jason did some major work to update HSF to .Net 8 along with significant refactoring to develop a better unit testing framework...[A Scalable Iteration of the Horizon Simulation Framework Using Multithreading Techniques](https://digitalcommons.calpoly.edu/theses/3250/), Jason Beals, 2026
