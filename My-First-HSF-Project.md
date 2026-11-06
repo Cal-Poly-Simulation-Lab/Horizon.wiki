@@ -113,7 +113,7 @@ HSF system files contain the following minimum JSON:
       {
         "name": "Asset1",
         "dynamicState": {
-          "type": "DYNAMIC_ECI",
+          "type": "PREDETERMINED_ECI",
           "stateData": [ 7378.137, 0, 0, 0, 6.02088, 4.215866 ],
           "Eoms": {
             "type": "orbitalEOMS"
@@ -128,7 +128,7 @@ HSF system files contain the following minimum JSON:
             "states": [
               {
                 "type": "Matrix",
-                "name": "pointvec_key",
+                "name": "pointingVector",
                 "key": "ECI_Pointing_Vector(XYZ)",
                 "value": [ 0, 0, 0 ]
               }
