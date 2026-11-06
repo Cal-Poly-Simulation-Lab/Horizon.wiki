@@ -245,13 +245,9 @@ Save the file as _Camera.py_ in the same folder as the HSF executable.
 
 ## Run HSF
 
-You are now ready to run HSF and gather output data.  To run HSF, do the following:
+You are now ready to run HSF and gather output data.  To run HSF in VS Code, the repository has several launch tasks defined in launch.json.  You should be able to launch the simulation from the _Run and Debug_ tab.
 
-1. Open a Command Prompt using the cmd command in Windows.
-2. Navigate to the folder where the Horizon.exe file is located along with the input files and python scripts.
-3. In the Command Prompt, type `Horizon -s myFirstHSFScenario.json -t myFirstHSFTargetDeck.json -m myFirstHSFSystem.json -subpath samples\myFirstHSFProject\`  This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.
-
-Your schedule information is now available as a text file at C:\HorizonLog and will be named with the format _output-date_.  Your state data is now written out to the file _asset1_eci_pointing_vector_xyz_.csv_ at C:\HorizonLog\Scratch.
+Your schedule information is now available as a csv file in the _output_ folder.  Take a look at the _README.md_ inside the output folder to understand how data is organized.  Your state data is now written out to the file _data\heritage\asset1_eci_pointing_vector_xyz_.csv_ and the dynamic state of the satellite is stored in _\data\heritage\asset1_DynamicStateData.csv_.
 
 ## Next Steps
 
