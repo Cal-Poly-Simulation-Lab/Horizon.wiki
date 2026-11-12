@@ -31,17 +31,17 @@ constraint is satisfied, indirectly checking the subsystems._
 
 This is a complicated way of saying, constraints are limitations to the value of states that the system is allowed to take on.  In a lot of ways, a constraint is really synonymous with a systems engineering _requirement_.  Combining the idea of a system constraint with the role of the system model, we have another fundamental view of the HSF-MP.
 
-_The system model is a model of what the system can do (from a physics point of view) and a constraint is a limitation on what the system should do (from a requirements point of view)._
+_The system model is a model of what the system **can** do (from a physics point of view) and a constraint is a limitation on what the system **should** do (from a requirements point of view)._
 
-So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your [first simulation scenario](https://github.com/Cal-Poly-Simulation-Lab/Horizon/wiki/My-First-HSF-Project).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but we as the builders of the spacecraft may want to limit the look angle for other design considerations (the requirements part).  First we add a `constraint` to the model file, then  we need to add a state to the model and calculate the look angle.
+So, let's get down to it and add a constraint to the simple model we developed in the previous tutorial on setting up your [first simulation scenario](https://github.com/Cal-Poly-Simulation-Lab/Horizon/wiki/My-First-HSF-Project).  In this case, we are going to constrain the angle from the Nadir vector to the target vector.  This angle is often referred to as the _look angle_.  This is a good example because physically, the spacecraft can't see the target if it is over Earth's Horizon (the physical part) but as the builders of the spacecraft we may want to limit the look angle for other design considerations (the requirements part).  First we add a `constraint` to the model file, then we need to add a state to the model and calculate the look angle.
 
 ## Add a Constraint to the simulation scenario
 
 So, let's get to it, here are the steps:
 
-### Add the look angle as a state in the xml model
+### Add the look angle as a state in the json model
 
-First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystem_look.json and add a `state` element for the `Look_Angle(rad)` as shown in the modified code below.
+First we need to add a `Look_Angle(rad)` state to the system model.  Rename the system model file to myFirstHSFSystemLook.json and add a `state` element for the `Look_Angle(rad)` as shown in the modified code below.
 
 ```json
 {
@@ -77,7 +77,7 @@ event.State.AddValue(self.lookangle, ts, lookAngle)
 
 ### Add a constraint to the system model
 
-Constraints are child tags of the Asset tag.  Constraints are input as a list and are on the same level as Subsystems since they can be applied to any Subsystem.  Add a `constraint` as follows, under the `CameraLook` subsystem in the myFirstHSFSystemLook.json model file.
+Constraints are input as a list and are on the same level as Subsystems since they can be applied to any Subsystem.  Add a `constraint` as follows, under the `Asset1` asset in the myFirstHSFSystemLook.json model file.
 
 ```json
 "constraints": [
@@ -100,8 +100,12 @@ Each `constraint` element requires the following key/value pairs:
 * subsystemName - the name of the subsystem to apply the constraint.  In this example, `CameraLook`
 * type - the type of constraint, this is an enumeration (more later), but in this example, we don't want the look angle to be greater than .5 radians, so we set the type to `FAIL_IF_HIGHER`
 * name - give the constraint a name.  In this example, we use `look_angle_constraint`
-* state - this element specifies the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.  Notice, the `state` tag points to the look angle state we defined in our new camera model.
+* state - this element specifies the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.  Notice, the `state` element must point to the look angle state we defined in our new camera model.
 
-Now run Horizon from the Command Prompt by typing: `Horizon -s myFirstHSFScenario.json -t myFirstHSFTaskList.json -m myFirstHSFSystemLook.json -subpath samples\myFirstHSFProject` This command will run Horizon with the scenario (-s), target deck (-t), and model (-m) files we created.  You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
+Now run Horizon from the Command Prompt by typing:
+* `Horizon -scen myfirsthsfprojectconstraint
+* or use the VS Code launch.json profile, "Samples - My First HSF Project with Constraint"
+
+You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
 
 Now, open up the final schedule.  You will notice that the proposed schedule is different now that the constraint has been added.  If you open the look angle data file, you will see that the look angle never exceeds 0.5 radians.  So, we are now left with a physically valid schedule (based on the geometry of a spacecraft in orbit looking at Earth) and a **verified requirement that the look angle shall not exceed 0.5 radians**.  Pretty cool!
