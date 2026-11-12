@@ -4,15 +4,21 @@ Now that we have gone through the effort to create the necessary set up files fo
 
 ## The HSF modeling paradigm
 
-There are obviously as many ways to model and simulate a system as there are people that model and simulate systems.  Early on the Horizon team developed the HSF Modeling Paradigm.  We don't claim our modeling paradigm is the only or the best way to model dynamics systems, but we think it works pretty well.  The HSF Modeling Paradigm (HSF-MP) is based on dynamics systems theory.  The fundamental idea is that the model of the system developed by the user is capable of describing how the states of the system change over some period of time given some initial set of states or conditions.  The scheduler then supplies initial conditions to the model and asks, "Hey model, can you perform this task given this set of initial conditions?  If you can, let me know and tell me everything about your states as you complete the task."  Once the model figures this out, the information is passed back to the scheduler and stored in a new potential schedule.  Fundamental to the HSF-MP is the idea that the model is valid regardless of the initial condition.  The model has to exist outside of any one schedule and is a description of how states change.
+There are obviously as many ways to model and simulate a system as there are people that model and simulate systems.  Early on the Horizon team developed the HSF Modeling Paradigm.  We don't claim our modeling paradigm is the only or the best way to model dynamics systems, but we think it works pretty well.
+
+The HSF Modeling Paradigm (HSF-MP) is based on dynamics systems theory.  The fundamental idea is that the model of the system developed by the user is capable of describing how the states of the system change over some period of time given some initial set of states or conditions.  The scheduler then supplies initial conditions to the model and asks,
+
+"Hey model, can you perform this task given this set of initial conditions?  If you can, let me know and tell me everything about your states as you complete the task."
+
+Once the model figures this out, the information is passed back to the scheduler and stored in a new potential schedule.  Fundamental to the HSF-MP is the idea that the model is valid regardless of the initial condition.  The model has to exist outside of any one schedule and is a description of how states change.
 
 The Horizon team also made decisions along the way to help with the basic tasks of building a model.  Again, these decisions were based on our world view of how modelling should work.  The guiding principles for the HSF-MP are, _Modularity_, _Flexibility_, and _Utility_.  We will get into all of these principles as you go through the tutorials, but let's start with _Modularity_ now.
 
 ## Modularity in the HSF-MP
 
-As we have discussed, the scheduling algorithm and the model of the simulated system are separate and only communicate through a well defined interface (the `CanPerform()` function).  To this end, the scheduler and model have no deep knowledge of each other and are interchangeable.  In fact, one project we took on was to develop a Evolutionary Algorithm as the scheduling component.
+As we've discussed, the scheduling algorithm and the model of the simulated system are separate and only communicate through the well defined interface (the `CanPerform()` function).  To this end, the scheduler and model have no deep knowledge of each other and are interchangeable.  In fact, one project we took on was to develop a Evolutionary Algorithm as the scheduling component (more on that work some other time.)
 
-Another outcome of adopting a modularity approach, was to develop a strongly typed subsystem object within the framework, and to carry that approach over to model development.  One important result of this decision is to limit "Model Creep".  _Model Creep_ is the idea that one subsystem model starts to consume other models that are distinct either physically (on the built system) or from a systems engineering perspective.
+Another outcome of adopting a modular approach, was to develop a strongly typed subsystem object within the framework, and to carry that approach over to model development.  One important result of this decision is to limit "Model Creep".  _Model Creep_ is the idea that one subsystem model starts to consume other models that are distinct either physically (on the built system) or from a systems engineering perspective.
 
 This concept of modularity requires the user to define clear subsystem model boundaries and define rigorous and complete subsystem interfaces.  Both of these ideas are consistent with good systems engineering practices.  The HSF-MP supports this approach through _Constraints_ and _Dependencies_.  In this tutorial, we will show how _Constraints_ are used within HSF.
 
