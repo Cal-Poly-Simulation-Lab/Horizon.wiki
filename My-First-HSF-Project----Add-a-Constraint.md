@@ -111,3 +111,6 @@ Now run Horizon from the Command Prompt by typing:
 You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
 
 Finally, open up the final schedule.  You will notice that the proposed schedule is different now that the constraint has been added.  If you open the look angle data file, you will see that the look angle never exceeds 0.5 radians.  So, we are now left with a physically valid schedule (based on the geometry of a spacecraft in orbit looking at Earth) and a **verified requirement that the look angle shall not exceed 0.5 radians**.  Pretty cool!
+
+## Next Steps
+
