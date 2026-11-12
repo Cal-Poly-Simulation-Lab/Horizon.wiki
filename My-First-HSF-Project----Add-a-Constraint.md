@@ -102,10 +102,12 @@ Each `constraint` element requires the following key/value pairs:
 * name - give the constraint a name.  In this example, we use `look_angle_constraint`
 * state - this element specifies the `type` and `key` of the state variable being constrained.  In this example, we are constraining the state `Look_Angle(rad)` which is of type `Double`.  Notice, the `state` element must point to the look angle state we defined in our new camera model.
 
+## Run the updated model
+
 Now run Horizon from the Command Prompt by typing:
 * `Horizon -scen myfirsthsfprojectconstraint
 * or use the VS Code launch.json profile, "Samples - My First HSF Project with Constraint"
 
 You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
 
-Now, open up the final schedule.  You will notice that the proposed schedule is different now that the constraint has been added.  If you open the look angle data file, you will see that the look angle never exceeds 0.5 radians.  So, we are now left with a physically valid schedule (based on the geometry of a spacecraft in orbit looking at Earth) and a **verified requirement that the look angle shall not exceed 0.5 radians**.  Pretty cool!
+Finally, open up the final schedule.  You will notice that the proposed schedule is different now that the constraint has been added.  If you open the look angle data file, you will see that the look angle never exceeds 0.5 radians.  So, we are now left with a physically valid schedule (based on the geometry of a spacecraft in orbit looking at Earth) and a **verified requirement that the look angle shall not exceed 0.5 radians**.  Pretty cool!
