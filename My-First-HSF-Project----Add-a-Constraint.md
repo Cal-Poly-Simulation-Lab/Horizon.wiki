@@ -114,3 +114,4 @@ Finally, open up the final schedule.  You will notice that the proposed schedule
 
 ## Next Steps
 
+We've explored two important concepts within the HSF-MP.  Let's explore the third, the _dependency_.  So far we only have one subsystem, but what if we want to model more subsystems?  That is just fine, but the order in which subsystems matters if the state of one subsystem depends on the state of another.  Hence the need for dependencies.  In the HSF-MP dependencies are used to ensure states are robust and available by defining the relationships between subsystems with various states.  See the next tutorial for more.
