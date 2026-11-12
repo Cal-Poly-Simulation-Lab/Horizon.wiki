@@ -1,4 +1,4 @@
-# A simple system with two Subsystems, a _constraint_, and now a **dependency**
+# A simple system with two Subsystems, a constraint, and now a _dependency_
 
 Now that we have one subsystem with a constraint modeled in our scenario, we can turn to another important concept within the Horizon Simulation Framework Modeling Paradigm (HSF-MP), _Dependencies_.  Recall from the tutorial on adding constraints we covered the HSF-MP fundamental concept of modularity to avoid model creep.  Dependencies are a key concept to help the user avoid this toxic error when folks start modeling a system.  Simply put, deciding where one subsystem model ends and where another subsystem model begins is difficult because sometimes those boundaries seem arbitrary or are not well defined in our code.  But often, using a more disciplined systems engineering perspective, the subsystems have physical or electrical boundaries and have _natural_ ways of being decomposed or compartmentalized.  A common mistake is to combine different aspects of different subsystems into one subsystem.  This is what we mean by _model creep_.
 
