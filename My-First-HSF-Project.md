@@ -245,7 +245,9 @@ Save the file as _Camera.py_ in the same folder as the HSF executable.
 
 ## Run HSF
 
-You are now ready to run HSF and gather output data.  To run HSF in VS Code, the repository has several launch tasks defined in launch.json.  You should be able to launch the simulation from the _Run and Debug_ tab.
+You are now ready to run HSF and gather output data.  To run HSF in VS Code, the repository has several launch tasks defined in launch.json.  You should be able to launch the simulation from the _Run and Debug_ tab using the launch profile:
+
+* "Samples - My First HSF Project"
 
 Your schedule information is now available as a csv file in the _output_ folder.  Take a look at the _README.md_ inside the output folder to understand how data is organized.  Your state data is now written out to the file *data\heritage\asset1_eci_pointing_vector_xyz_.csv* and the dynamic state of the satellite is stored in _\data\heritage\asset1_DynamicStateData.csv_.
 
