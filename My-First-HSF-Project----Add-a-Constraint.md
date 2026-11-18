@@ -64,7 +64,7 @@ Be sure to update the `CanExtend()` and `DependencyCollector()` methods as well.
 
 * Import the Math library (we need the `Acos()` function)
 ```python
-from System import Func, Delegate, Math`
+from System import Func, Delegate, Math
 ```
 
 * Calculate the look angle and add the value to a state profile in the `CanPerform()` method.
@@ -106,7 +106,7 @@ Each `constraint` element requires the following key/value pairs:
 
 Now run Horizon from the Command Prompt by typing:
 * `Horizon -scen myfirsthsfprojectconstraint
-* or use the VS Code launch.json profile, "Samples - My First HSF Project with Constraint"
+* or use the VS Code launch.json profile, "Samples - MyFirstHSFProjectwithConstraint"
 
 You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
 
