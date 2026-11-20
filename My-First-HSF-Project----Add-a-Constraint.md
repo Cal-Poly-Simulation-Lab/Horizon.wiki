@@ -105,7 +105,7 @@ Each `constraint` element requires the following key/value pairs:
 ## Run the updated model
 
 Now run Horizon from the Command Prompt by typing:
-* `Horizon -scen myfirsthsfprojectconstraint
+* Horizon -scen myfirsthsfprojectconstraint
 * or use the VS Code launch.json profile, "Samples - MyFirstHSFProjectwithConstraint"
 
 You should notice a message showing up in the Command Prompt that a constraint has failed.  This means the camera can physically look at a target, but the constraint (or requirement) of a maximum look angle of 0.5 radians is being enforced and those tasks that violate the constraint will not be added to a potential schedule.
